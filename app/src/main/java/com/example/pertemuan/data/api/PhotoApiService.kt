@@ -1,6 +1,6 @@
-package com.example.pertemuan.Home.data.api
+package com.example.pertemuan.data.api
 
-import com.example.pertemuan.Home.data.model.PhotoModel
+import com.example.pertemuan.data.model.PhotoModel
 import retrofit2.http.GET
 
 interface PhotoApiService {

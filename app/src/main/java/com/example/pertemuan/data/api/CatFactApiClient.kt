@@ -1,16 +1,16 @@
-package com.example.pertemuan.Home.data.api
+package com.example.pertemuan.data.api
 
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
-object PhotoApiClient {
-    private const val BASE_URL = "https://picsum.photos/v2/"
+object CatFactApiClient {
+    private const val BASE_URL = "https://catfact.ninja"
 
-    val apiService: PhotoApiService by lazy {
+    val apiService: CatFactApiService by lazy {
         Retrofit.Builder()
             .baseUrl(BASE_URL)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
-            .create(PhotoApiService::class.java)
+            .create(CatFactApiService::class.java)
     }
 }

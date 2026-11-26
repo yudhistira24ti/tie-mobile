@@ -10,11 +10,10 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.pertemuan.AuthActivity
-import com.example.pertemuan.Home.data.api.CatFactApiClient
-import com.example.pertemuan.Home.data.api.PhotoApiClient
+import com.example.pertemuan.data.api.CatFactApiClient
+import com.example.pertemuan.data.api.PhotoApiClient
 import com.example.pertemuan.Home.pertemuan_2.SecondActivity
 import com.example.pertemuan.Home.pertemuan_4.FourthActivity
 import com.example.pertemuan.Home.pertemuan_6.FifthActivity
@@ -25,6 +24,7 @@ import com.example.pertemuan.Home.pertemuan_11.ElevenActivity
 import com.example.pertemuan.Home.photo.PhotoAdapter
 import com.example.pertemuan.databinding.FragmentHomeBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment() {
@@ -112,6 +112,7 @@ class HomeFragment : Fragment() {
                 }
                 .show()
         }
+
         binding.btnRefresh.setOnClickListener {
             loadCatFact()
         }
@@ -121,34 +122,40 @@ class HomeFragment : Fragment() {
     }
 
     private fun loadCatFact() {
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val response = CatFactApiClient.apiService.getCatFact()
-                binding.tvCatFact.text = "\"${response.fact}\""
+                _binding?.tvCatFact?.text = "\"${response.fact}\""
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                binding.tvCatFact.text = "Gagal mengambil fakta kucing."
+                _binding?.tvCatFact?.text = "Gagal mengambil fakta kucing."
             }
         }
     }
 
     private fun loadPhoto() {
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val photos = PhotoApiClient.apiService.getPhotos()
-                val adapter = PhotoAdapter(photos)
-                binding.rvGallery.adapter = adapter
+                val b = _binding ?: return@launch
 
-                /** List Tampil Vertical*/
-                binding.rvGallery.layoutManager = LinearLayoutManager(requireContext())
+                /** List Tampil Vertical */
+                b.rvGallery.layoutManager = LinearLayoutManager(requireContext())
+                b.rvGallery.adapter = PhotoAdapter(photos)
 
                 /** List Tampil Horizontal */
-                //binding.rvGallery.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+                // b.rvGallery.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
 
                 /** List Tampil Grid */
-                //binding.rvGallery.layoutManager = GridLayoutManager(requireContext(), 2)
+                // b.rvGallery.layoutManager = GridLayoutManager(requireContext(), 2)
 
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                Toast.makeText(requireContext(), "Gagal memuat gambar", Toast.LENGTH_SHORT).show()
+                context?.let {
+                    Toast.makeText(it, "Gagal memuat gambar", Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }
