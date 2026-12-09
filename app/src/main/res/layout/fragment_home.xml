@@ -107,6 +107,14 @@
                 android:text="Pertemuan 11" />
 
             <Button
+                android:id="@+id/btnPertemuan14"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:backgroundTint="@color/biru"
+                android:text="Pertemuan 14 (Camera &amp; QR)" />
+
+            <Button
                 android:id="@+id/btnLogout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

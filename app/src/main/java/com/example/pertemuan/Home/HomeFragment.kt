@@ -21,6 +21,7 @@ import com.example.pertemuan.Home.pertemuan_6.ProfileActivity
 import com.example.pertemuan.Home.pertemuan_7.SevenActivity
 import com.example.pertemuan.Home.pertemuan_10.NinthActivity
 import com.example.pertemuan.Home.pertemuan_11.ElevenActivity
+import com.example.pertemuan.Home.pertemuan_14.Pertemuan14Activity
 import com.example.pertemuan.Home.photo.PhotoAdapter
 import com.example.pertemuan.databinding.FragmentHomeBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -90,6 +91,10 @@ class HomeFragment : Fragment() {
 
         binding.btnPertemuan11.setOnClickListener {
             startActivity(Intent(requireContext(), ElevenActivity::class.java))
+        }
+
+        binding.btnPertemuan14.setOnClickListener {
+            startActivity(Intent(requireContext(), Pertemuan14Activity::class.java))
         }
 
         binding.btnLogout.setOnClickListener {
